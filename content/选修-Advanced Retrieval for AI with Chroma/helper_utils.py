@@ -66,15 +66,13 @@ def _chunk_texts(texts, langcode="zh"):
         )
         character_split_texts = character_splitter.split_text('\n\n'.join(texts))
 
-    # Split each character-based chunk into tokens
-    token_splitter = SentenceTransformersTokenTextSplitter(chunk_overlap=0, tokens_per_chunk=256)
-
     token_split_texts = []
     if langcode == "zh":
         # 中文分句后不再进一步分割，保留完整语义信息，方便嵌入查询
         token_split_texts = character_split_texts
     else:
         # 英文分句后继续分割token（实际上这一步分割得很少）
+        token_splitter = SentenceTransformersTokenTextSplitter(chunk_overlap=0, tokens_per_chunk=256)
         for text in character_split_texts:
             token_split_texts += token_splitter.split_text(text)
 
