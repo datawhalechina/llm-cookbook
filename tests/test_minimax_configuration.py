@@ -97,7 +97,7 @@ class MiniMaxConfigurationTest(unittest.TestCase):
 
     def test_saved_models_and_per_call_override_are_preserved(self):
         os.environ["BASE_URL"] = REGIONS[0]
-        for model in ("MiniMax-M3", "MiniMax-M2.7", "saved-custom-model"):
+        for model in ("MiniMax-M4", "MiniMax-M3", "MiniMax-M2.7", "saved-custom-model"):
             with self.subTest(model=model):
                 os.environ["MODEL_NAME"] = model
                 text = self.load_text()
@@ -195,7 +195,7 @@ class MiniMaxConfigurationTest(unittest.TestCase):
 
     def test_current_catalog_and_documented_defaults(self):
         guide = (ROOT / "Env-Setup.md").read_text(encoding="utf-8")
-        self.assertEqual(MINIMAX_MODELS, ("MiniMax-M3.1-Flash", "MiniMax-M3"))
+        self.assertEqual(MINIMAX_MODELS, ("MiniMax-M3.1-Flash", "MiniMax-M4", "MiniMax-M3"))
         self.assertIn("MODEL_NAME=MiniMax-M3.1-Flash", guide)
         self.assertNotIn("| `MiniMax-M2", guide)
         for endpoint in REGIONS:

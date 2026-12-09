@@ -62,8 +62,8 @@ BASE_URL=https://api.minimax.io/v1
 
 The active text helpers (`utils/text2text_chat.py`, `utils/langchain_chat.py`,
 and `utils/chat_robot.py`) read these settings. For a direct MiniMax endpoint,
-an omitted model defaults to `MiniMax-M3.1-Flash`; `MiniMax-M3` is the other
-current choice. Explicit `MODEL_NAME` values, including saved legacy or custom
+an omitted model defaults to `MiniMax-M3.1-Flash`. Set `MODEL_NAME=MiniMax-M4`
+to use M4, or select `MiniMax-M3` explicitly. Explicit `MODEL_NAME` values, including saved legacy or custom
 IDs, pass through unchanged. `CHAT_MODEL_NAME` overrides `MODEL_NAME` in the
 LangChain helpers, and `get_completions(..., model_endpoint=...)` overrides it
 for an individual call. Other endpoints retain their existing model defaults.
@@ -87,6 +87,7 @@ Current direct API model metadata:
 
 | Model | Context window | Input modalities | Thinking modes |
 | --- | ---: | --- | --- |
+| `MiniMax-M4` | 1,000,000 | text, image, video | adaptive only |
 | `MiniMax-M3.1-Flash` | 1,000,000 | text, image, video | adaptive only |
 | `MiniMax-M3` | 1,000,000 | text, image, video | adaptive, disabled |
 
@@ -96,6 +97,7 @@ Standard pricing in USD per million tokens:
 
 | Model / input length | Input | Output | Cache read |
 | --- | ---: | ---: | ---: |
+| `MiniMax-M4` | $0.80 | $3.10 | $0.05 |
 | `MiniMax-M3.1-Flash` | $0.15 | $0.60 | $0.015 |
 | `MiniMax-M3`, at most 512k input tokens | $0.30 | $1.20 | $0.06 |
 | `MiniMax-M3`, above 512k input tokens | $0.60 | $2.40 | $0.12 |

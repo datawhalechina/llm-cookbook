@@ -5,7 +5,7 @@ from urllib.parse import urlsplit
 
 
 DEFAULT_BASE_URL = "https://api.siliconflow.cn/v1"
-MINIMAX_MODELS = ("MiniMax-M3.1-Flash", "MiniMax-M3")
+MINIMAX_MODELS = ("MiniMax-M3.1-Flash", "MiniMax-M4", "MiniMax-M3")
 
 
 def is_minimax_url(base_url):
