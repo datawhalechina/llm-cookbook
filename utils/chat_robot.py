@@ -196,7 +196,7 @@ def send_message(event):
     query = inp.value
     if query:
         result = cb.convchain(query)
-        conversation.objects += result.objects
+        conversation.objects = result.objects
         inp.value = ''  # 清空输入框
 
 
